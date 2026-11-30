@@ -25,6 +25,10 @@ const size = [...ENTRY].length;
 if (ENTRY.trim() === "") reject("entry is blank");
 if (size < 1 || size > 140) reject(`${size} chars (must be 1-140 chars)`);
 
+// One line, one joke: a newline anywhere would hand the judge two
+// lines instead of one.
+if (ENTRY.includes("\n")) reject("entry must be a single line");
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 fs.mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "entry.txt");
